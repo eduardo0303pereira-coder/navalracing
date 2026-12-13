@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Wrench, Cpu, Gauge, ShieldCheck, MapPin, Phone, Instagram, ArrowUpRight, ChevronLeft, ChevronRight, X, Star, Clock } from "lucide-react";
+import { Wrench, Cpu, Gauge, ShieldCheck, MapPin, Phone, Instagram, ArrowUpRight, ChevronLeft, ChevronRight, X, Star, Clock, MessageCircle } from "lucide-react";
 import storefront from "@/assets/naval-storefront.jpeg.asset.json";
 import workbench from "@/assets/naval-workbench.jpeg.asset.json";
 import team from "@/assets/naval-team.jpeg.asset.json";
@@ -151,7 +151,7 @@ function Index() {
           <form onSubmit={submitQuote} className="grid gap-3 sm:grid-cols-2">
             <input required placeholder="Nome" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} className="border border-border bg-card px-3 py-3 text-sm"/>
             <input required placeholder="Marca e modelo da moto" value={form.bike} onChange={e=>setForm({...form,bike:e.target.value})} className="border border-border bg-card px-3 py-3 text-sm"/>
-            <input required placeholder="Ano" value={form.year} onChange={e=>setForm({...form,year:e.target.value})} className="border border-border bg-card px-3 py-3 text-sm"/>
+            <input placeholder="Ano (opcional)" value={form.year} onChange={e=>setForm({...form,year:e.target.value})} className="border border-border bg-card px-3 py-3 text-sm"/>
             <input required placeholder="Serviço desejado" value={form.service} onChange={e=>setForm({...form,service:e.target.value})} className="border border-border bg-card px-3 py-3 text-sm"/>
             <textarea placeholder="Descreva brevemente o que sua moto precisa" rows={3} value={form.details} onChange={e=>setForm({...form,details:e.target.value})} className="border border-border bg-card px-3 py-3 text-sm sm:col-span-2"/>
             <button className="bg-primary px-5 py-4 text-xs font-bold uppercase tracking-wider text-primary-foreground sm:col-span-2">Solicitar orçamento pelo WhatsApp <ArrowUpRight className="ml-1 inline h-4 w-4"/></button>
@@ -172,6 +172,17 @@ function Index() {
     </main>
 
     <footer className="border-t border-border px-5 py-6 md:px-10"><div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 sm:flex-row"><img src={logo.url} alt="Naval Racing" loading="lazy" className="h-7 w-auto"/><span className="text-xs text-muted-foreground">Experiência que move. Confiança que acelera. © Naval Racing.</span></div></footer>
+
+    <a
+      href="https://wa.me/5521964909083?text=Ol%C3%A1%2C%20acessei%20o%20site%20da%20Naval%20Racing%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Fale com a Naval Racing pelo WhatsApp"
+      className="fixed bottom-5 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-xl transition hover:brightness-110 md:bottom-7 md:right-7"
+    >
+      <MessageCircle className="h-5 w-5" />
+      <span>Fale pelo WhatsApp</span>
+    </a>
 
     {photoIndex !== null && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4" role="dialog" aria-modal="true" aria-label="Galeria de fotos" onClick={e=>{if(e.target===e.currentTarget)setPhotoIndex(null);}}>
       <div className="flex max-h-full w-full max-w-5xl flex-col items-center gap-3">
