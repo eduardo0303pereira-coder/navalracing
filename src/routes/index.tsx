@@ -122,12 +122,12 @@ function Index() {
             <p className="mt-3 text-sm font-bold uppercase tracking-wider text-muted-foreground">Experiência que faz história.</p>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-white/85 md:text-lg">
               <p>A Naval Racing nasceu da paixão pela mecânica e do conhecimento construído por Hélio, conhecido como Naval, ao longo de anos de experiência em concessionárias e especializações no setor motociclístico.</p>
-              <p>Com o sonho de construir seu próprio negócio, deu início a essa trajetória há mais de 25 anos. Desde então, já atendemos mais de 1.000 clientes, construindo uma história baseada em experiência, dedicação e confiança.</p>
+              <p>Com o sonho de construir seu próprio negócio, deu início a essa trajetória há mais de 25 anos. Desde então, já atendemos mais de 4.500 clientes, construindo uma história baseada em experiência, dedicação e confiança.</p>
               <p>Hoje, seguimos juntos, como equipe Naval Racing, mantendo o compromisso de oferecer qualidade e cuidado em cada motocicleta que passa por nossas mãos.</p>
             </div>
             <div className="mt-7 flex flex-wrap gap-8 border-t border-white/15 pt-5">
               <div><p className="font-display text-3xl font-bold text-primary">25+</p><p className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Anos de experiência</p></div>
-              <div><p className="font-display text-3xl font-bold text-primary">1.000+</p><p className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Clientes atendidos</p></div>
+              <div><p className="font-display text-3xl font-bold text-primary">4.500+</p><p className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Clientes atendidos</p></div>
             </div>
           </div>
         </div>
