@@ -47,17 +47,18 @@ const whatsapp = "5521964909083";
 
 function Index() {
   const [photoIndex, setPhotoIndex] = useState<number | null>(null);
+  const current = photoIndex === null ? null : photos[photoIndex];
   const [form, setForm] = useState({ name: "", bike: "", year: "", service: "", details: "" });
   const [feedback, setFeedback] = useState({ name: "", rating: "5", comment: "" });
 
   const sendWhatsApp = (message: string) => window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   const submitQuote = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    sendWhatsApp(`Olá, Naval Racing! Gostaria de solicitar um orçamento.\\nNome: ${form.name}\\nMoto: ${form.bike}\\nAno: ${form.year}\\nServiço: ${form.service}\\nDetalhes: ${form.details}`);
+    sendWhatsApp(`Olá, Naval Racing! Gostaria de solicitar um orçamento.\nNome: ${form.name}\nMoto: ${form.bike}\nAno: ${form.year}\nServiço: ${form.service}\nDetalhes: ${form.details}`);
   };
   const submitFeedback = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    sendWhatsApp(`Olá! Meu feedback sobre a Naval Racing:\\nNome: ${feedback.name}\\nNota: ${feedback.rating}/5\\nComentário: ${feedback.comment}`);
+    sendWhatsApp(`Olá! Meu feedback sobre a Naval Racing:\nNome: ${feedback.name}\nNota: ${feedback.rating}/5\nComentário: ${feedback.comment}`);
   };
 
   return <div className="min-h-screen bg-background text-foreground">
@@ -194,7 +195,7 @@ function Index() {
       <div className="flex max-h-full w-full max-w-5xl flex-col items-center gap-3">
         <div className="flex w-full justify-end"><button onClick={()=>setPhotoIndex(null)} aria-label="Fechar" className="p-2 text-white"><X/></button></div>
         {current && <><img src={current.src} alt={current.alt} className="max-h-[75vh] w-full object-contain"/>
-        <div className="flex w-full items-center justify-between text-white"><button onClick={()=>setPhotoIndex((index-1+photos.length)%photos.length)} aria-label="Foto anterior" className="p-2"><ChevronLeft/></button><span className="text-sm font-bold uppercase">{current.title}</span><button onClick={()=>setPhotoIndex((index+1)%photos.length)} aria-label="Próxima foto" className="p-2"><ChevronRight/></button></div></>}
+        <div className="flex w-full items-center justify-between text-white"><button onClick={()=>setPhotoIndex(index => index === null ? 0 : (index - 1 + photos.length) % photos.length)} aria-label="Foto anterior" className="p-2"><ChevronLeft/></button><span className="text-sm font-bold uppercase">{current.title}</span><button onClick={()=>setPhotoIndex(index => index === null ? 0 : (index + 1) % photos.length)} aria-label="Próxima foto" className="p-2"><ChevronRight/></button></div></>}
       </div>
     </div>}
   </div>;
