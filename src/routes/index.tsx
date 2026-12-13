@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Naval Racing — Oficina Especializada em Motos" },
       { name: "description", content: "Oficina especializada em motocicletas: manutenção, preparação, performance e peças. Conheça a Naval Racing." },
-      { property: "og:title", content: "Naval Racing — Preparação e Performance Automotiva" },
+      { property: "og:title", content: "Naval Racing — Oficina Especializada em Motos" },
       { property: "og:description", content: "Serviços, performance e peças para motocicletas." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -91,7 +91,7 @@ function Index() {
 
       <main>
         <section id="inicio" className="relative flex min-h-[92vh] items-end overflow-hidden">
-          <img src={hero} alt="Motocicletas na oficina Naval Racing" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={motorcycles.url} alt="Motocicletas na oficina Naval Racing" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/65 to-background/15" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/25" />
           <div className="relative mx-auto w-full max-w-7xl px-6 pb-20 pt-40 md:px-12 md:pb-28">
