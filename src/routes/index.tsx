@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Gauge, Wrench, Cpu, Flame, Phone, MapPin, Instagram, ArrowUpRight, CheckCircle2, ClipboardCheck, Settings2, Flag, Expand, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Gauge, Wrench, Cpu, Flame, Phone, MapPin, Instagram, ArrowUpRight, CheckCircle2, ClipboardCheck, Settings2, Flag, Expand, X, ChevronLeft, ChevronRight, Star, Clock, Mail } from "lucide-react";
 import logo from "@/assets/naval-logo.webp";
 import storefront from "@/assets/naval-storefront.jpeg.asset.json";
 import workbench from "@/assets/naval-workbench.jpeg.asset.json";
@@ -24,10 +24,10 @@ export const Route = createFileRoute("/")({
 });
 
 const services = [
-  { icon: Wrench, title: "Manutenção de motos", text: "Cuidados e serviços para manter sua motocicleta em boas condições de funcionamento." },
-  { icon: Gauge, title: "Preparação e performance", text: "Projetos e ajustes para motociclistas que buscam desempenho com critério técnico." },
-  { icon: Cpu, title: "Peças e acessórios", text: "Peças e acessórios para atender às necessidades da sua motocicleta." },
-  { icon: Settings2, title: "Avaliação técnica", text: "Análise da moto e orientação sobre os serviços mais adequados para cada necessidade." },
+  { icon: Wrench, title: "Revisão de motocicletas", text: "Revisão e manutenção para cuidar da sua moto e acompanhar suas necessidades." },
+  { icon: Cpu, title: "Diagnóstico eletrônico", text: "Diagnóstico eletrônico com scanner para auxiliar na identificação de falhas." },
+  { icon: Settings2, title: "Manutenção preventiva e corretiva", text: "Cuidados mecânicos para conservação, funcionamento e correção de problemas." },
+  { icon: Gauge, title: "Freios e componentes", text: "Troca de óleo e filtros, substituição de velas, revisão dos freios e avaliação de componentes." },
 ];
 
 const gallery = [
@@ -96,11 +96,11 @@ function Index() {
           <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/65 to-background/15" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/25" />
           <div className="relative mx-auto w-full max-w-7xl px-6 pb-20 pt-40 md:px-12 md:pb-28">
-            <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.32em] text-primary"><span className="h-px w-10 bg-primary" /> Oficina especializada em motocicletas</p>
-            <h1 className="max-w-4xl font-display text-5xl font-bold uppercase leading-[0.95] md:text-7xl lg:text-8xl">Mais potência.<br /><span className="text-primary">Zero improviso.</span></h1>
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">Cada moto tem sua história e sua necessidade. Aqui, manutenção, preparação e performance recebem atenção técnica em cada etapa.</p>
+            <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.32em] text-primary"><span className="h-px w-10 bg-primary" /> Naval Racing</p>
+            <h1 className="max-w-4xl font-display text-5xl font-bold uppercase leading-[0.95] md:text-7xl lg:text-8xl">Experiência que move.<br /><span className="text-primary">Confiança que acelera.</span></h1>
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">Mais de 25 anos de experiência no universo das motocicletas. A Naval Racing trabalha com revisão, manutenção e diagnóstico, unindo experiência, tecnologia e conhecimento técnico. Soluções para diferentes fabricantes, com foco em qualidade, confiança e atendimento personalizado.</p>
             <div className="mt-9 flex flex-wrap gap-4">
-              <a href="#contato" className="rounded-sm bg-primary px-7 py-4 font-display text-sm font-bold uppercase tracking-widest text-primary-foreground transition hover:bg-primary/90">Agende sua avaliação <ArrowUpRight className="ml-2 inline h-4 w-4" /></a>
+              <a href="#contato" className="rounded-sm bg-primary px-7 py-4 font-display text-sm font-bold uppercase tracking-widest text-primary-foreground transition hover:bg-primary/90">Solicite um orçamento <ArrowUpRight className="ml-2 inline h-4 w-4" /></a>
               <a href="#servicos" className="rounded-sm border border-white/30 px-7 py-4 font-display text-sm font-bold uppercase tracking-widest text-white transition hover:border-primary hover:text-primary">Conheça os serviços</a>
             </div>
           </div>
@@ -146,7 +146,7 @@ function Index() {
               <div className="max-w-2xl">
                 <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-primary">Galeria</p>
                 <h2 className="font-display text-4xl font-bold uppercase md:text-6xl">Por dentro da Naval Racing.</h2>
-                <p className="mt-5 text-muted-foreground">Estrutura, equipe e paixão por performance. Conheça um pouco do nosso dia a dia.</p>
+                <p className="mt-5 text-muted-foreground">Naval Racing em movimento: nossa estrutura, equipe, motocicletas e o dia a dia da oficina.</p>
               </div>
               <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Toque em uma foto para ampliar</p>
             </div>
@@ -198,16 +198,44 @@ function Index() {
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-primary">Sobre a Naval Racing</p>
             <h2 className="font-display text-4xl font-bold uppercase md:text-6xl">Paixão por motos. Compromisso com técnica.</h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">A Naval Racing é uma oficina especializada em motocicletas, com atuação em manutenção, preparação, performance e peças. Nosso trabalho começa entendendo a necessidade de cada cliente e de sua moto.</p>
-            <p className="mt-4 leading-relaxed text-muted-foreground">Nosso compromisso é oferecer um atendimento cuidadoso e orientar cada cliente sobre as soluções adequadas para sua motocicleta.</p>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">A Naval Racing construiu sua trajetória com experiência e compromisso no segmento motociclístico. Somos especializados em revisão, manutenção preventiva e corretiva, diagnóstico eletrônico e serviços mecânicos gerais, especialmente em motocicletas de média e alta cilindrada.</p>
+            <p className="mt-4 leading-relaxed text-muted-foreground">Nosso compromisso é oferecer qualidade, transparência e confiança em cada atendimento.</p>
             <a href="#contato" className="mt-8 inline-flex items-center gap-2 border-b border-primary pb-2 text-sm font-bold uppercase tracking-widest text-primary">Converse com a equipe <ArrowUpRight className="h-4 w-4" /></a>
+          </div>
+        </section>
+
+        <section id="avaliacoes" className="border-y border-border bg-card px-6 py-20 md:px-12">
+          <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2">
+            <div><p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-primary">Avaliações e feedback</p><h2 className="font-display text-4xl font-bold uppercase md:text-5xl">A confiança de nossos clientes faz parte da nossa história.</h2><p className="mt-5 text-muted-foreground">Sua opinião é muito importante para nós. Confira as avaliações no Google e compartilhe sua experiência com a Naval Racing.</p><a href="https://www.google.com/maps/search/?api=1&query=Naval+Racing+Itaipava+Petr%C3%B3polis" target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 border-b border-primary pb-2 text-sm font-bold uppercase tracking-widest text-primary">Ver avaliações no Google <ArrowUpRight className="h-4 w-4" /></a></div>
+            <form onSubmit={sendFeedback} className="space-y-4 border border-border bg-background p-6">
+              <h3 className="font-display text-2xl font-bold uppercase">Conte como foi sua experiência</h3>
+              <label className="block text-sm font-semibold">Nome<input required value={feedback.name} onChange={(e) => setFeedback({...feedback,name:e.target.value})} className="mt-2 w-full border border-border bg-card px-4 py-3 outline-none focus:border-primary" placeholder="Seu nome" /></label>
+              <label className="block text-sm font-semibold">Sua nota<select value={feedback.rating} onChange={(e) => setFeedback({...feedback,rating:e.target.value})} className="mt-2 w-full border border-border bg-card px-4 py-3 outline-none focus:border-primary">{[5,4,3,2,1].map(n=><option key={n} value={n}>{n} estrela{n>1?"s":""}</option>)}</select></label>
+              <label className="block text-sm font-semibold">Comentário<textarea required rows={3} value={feedback.comment} onChange={(e) => setFeedback({...feedback,comment:e.target.value})} className="mt-2 w-full border border-border bg-card px-4 py-3 outline-none focus:border-primary" placeholder="Escreva seu comentário" /></label>
+              <button type="submit" className="w-full bg-primary px-6 py-3 text-sm font-bold uppercase tracking-widest text-primary-foreground">Enviar feedback pelo WhatsApp</button>
+              <p className="text-xs text-muted-foreground">Seu comentário será enviado à equipe pelo WhatsApp. Para publicar uma avaliação pública, utilize o link do Google.</p>
+            </form>
           </div>
         </section>
 
         <section className="relative overflow-hidden bg-primary px-6 py-16 text-primary-foreground md:px-12">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-            <div><p className="text-xs font-bold uppercase tracking-[0.3em] opacity-75">Vamos tirar seu projeto do papel?</p><h2 className="mt-3 max-w-2xl font-display text-3xl font-bold uppercase md:text-5xl">O próximo passo da sua performance começa aqui.</h2></div>
+            <div><p className="text-xs font-bold uppercase tracking-[0.3em] opacity-75">Vamos tirar seu projeto do papel?</p><h2 className="mt-3 max-w-2xl font-display text-3xl font-bold uppercase md:text-5xl">Sua próxima revisão começa aqui.</h2></div>
             <a href="#contato" className="shrink-0 rounded-sm bg-background px-7 py-4 font-display text-sm font-bold uppercase tracking-widest text-foreground transition hover:opacity-90">Fale com a Naval <ArrowUpRight className="ml-2 inline h-4 w-4" /></a>
+          </div>
+        </section>
+
+        <section id="orcamento" className="bg-card px-6 py-24 md:px-12">
+          <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2">
+            <div><p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-primary">Solicite um orçamento</p><h2 className="font-display text-4xl font-bold uppercase md:text-6xl">Sua próxima revisão começa aqui.</h2><p className="mt-6 leading-relaxed text-muted-foreground">Informe os dados da sua motocicleta e o serviço desejado. Nossa equipe receberá sua solicitação pelo WhatsApp.</p></div>
+            <form onSubmit={sendQuote} className="grid gap-4 sm:grid-cols-2">
+              <label className="text-sm font-semibold">Nome<input required value={quote.name} onChange={(e)=>setQuote({...quote,name:e.target.value})} className="mt-2 w-full border border-border bg-background px-4 py-3 outline-none focus:border-primary" placeholder="Seu nome" /></label>
+              <label className="text-sm font-semibold">Marca e modelo da moto<input required value={quote.bike} onChange={(e)=>setQuote({...quote,bike:e.target.value})} className="mt-2 w-full border border-border bg-background px-4 py-3 outline-none focus:border-primary" placeholder="Ex.: BMW S 1000 RR" /></label>
+              <label className="text-sm font-semibold">Ano<input required value={quote.year} onChange={(e)=>setQuote({...quote,year:e.target.value})} className="mt-2 w-full border border-border bg-background px-4 py-3 outline-none focus:border-primary" placeholder="Ano da moto" /></label>
+              <label className="text-sm font-semibold">Serviço desejado<input required value={quote.service} onChange={(e)=>setQuote({...quote,service:e.target.value})} className="mt-2 w-full border border-border bg-background px-4 py-3 outline-none focus:border-primary" placeholder="Revisão, diagnóstico..." /></label>
+              <label className="text-sm font-semibold sm:col-span-2">Descrição da necessidade<textarea rows={4} value={quote.details} onChange={(e)=>setQuote({...quote,details:e.target.value})} className="mt-2 w-full border border-border bg-background px-4 py-3 outline-none focus:border-primary" placeholder="Conte um pouco sobre o que sua moto precisa" /></label>
+              <button type="submit" className="sm:col-span-2 flex items-center justify-center gap-2 bg-primary px-6 py-4 text-sm font-bold uppercase tracking-widest text-primary-foreground">Solicitar orçamento pelo WhatsApp <ArrowUpRight className="h-4 w-4" /></button>
+            </form>
           </div>
         </section>
 
@@ -222,7 +250,7 @@ function Index() {
               <div className="flex items-center gap-4"><Phone className="h-6 w-6 shrink-0 text-primary" /><div><p className="text-xs uppercase tracking-widest text-muted-foreground">Telefone / WhatsApp</p><span className="mt-1 block font-semibold">(00) 00000-0000</span></div></div>
               <div className="flex items-center gap-4"><MapPin className="h-6 w-6 shrink-0 text-primary" /><div><p className="text-xs uppercase tracking-widest text-muted-foreground">Localização</p><span className="mt-1 block font-semibold">Endereço da oficina</span></div></div>
               <div className="flex items-center gap-4"><Instagram className="h-6 w-6 shrink-0 text-primary" /><div><p className="text-xs uppercase tracking-widest text-muted-foreground">Instagram</p><span className="mt-1 block font-semibold">@navalracing</span></div></div>
-              <a href="#inicio" className="inline-flex items-center gap-2 pt-3 text-xs font-bold uppercase tracking-widest text-primary">Voltar ao início <ArrowUpRight className="h-4 w-4" /></a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Estrada+Uni%C3%A3o+e+Ind%C3%BAstria%2C+8786%2C+Itaipava%2C+Petr%C3%B3polis%2C+RJ" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 pt-3 text-xs font-bold uppercase tracking-widest text-primary">Ver localização no mapa <ArrowUpRight className="h-4 w-4" /></a>
             </div>
           </div>
         </section>
@@ -231,7 +259,7 @@ function Index() {
       <footer className="border-t border-border px-6 py-8 md:px-12">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-sm text-muted-foreground sm:flex-row">
           <img src={logo} alt="Naval Racing" className="h-10 w-auto object-contain" />
-          <span>© Naval Racing. Todos os direitos reservados.</span>
+          <span>Experiência que move. Confiança que acelera. · © Naval Racing. Todos os direitos reservados.</span>
         </div>
       </footer>
 
