@@ -95,14 +95,13 @@ function Index() {
       <section id="sobre" className="bg-card">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 md:grid-cols-[1.15fr_0.85fr] md:items-center md:gap-10 md:px-10 md:py-12">
           <div className="relative overflow-hidden">
-            <img src={team.url} alt="Equipe Naval Racing" loading="lazy" className="aspect-[5/4] w-full object-cover object-center md:aspect-[4/3]"/>
+            <img src={team.url} alt="Equipe Naval Racing" loading="lazy" className="aspect-[3/4] w-full object-cover object-[center_68%] md:aspect-[4/3] md:object-center"/>
             <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"/>
           </div>
           <div className="py-2">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-primary">Nossa história</p>
             <h2 className="font-display text-4xl font-bold uppercase leading-[1.02] md:text-5xl">Mais de <span className="text-primary">25 anos</span> sobre duas rodas.</h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">Experiência e cuidado técnico em cada motocicleta que passa pela Naval Racing.</p>
-            <a href="#contato" className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">Conheça a oficina <ArrowUpRight className="h-4 w-4"/></a>
+            <p className="mt-3 text-sm font-medium uppercase tracking-wider text-muted-foreground">Experiência que faz história.</p>
           </div>
         </div>
       </section>
