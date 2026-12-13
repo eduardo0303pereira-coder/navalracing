@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Wrench, Cpu, Gauge, ShieldCheck, MapPin, Phone, Instagram, ArrowUpRight, ChevronLeft, ChevronRight, X, Star, Clock } from "lucide-react";
+import { Wrench, Cpu, Gauge, ShieldCheck, MapPin, Phone, Instagram, ArrowUpRight, ChevronLeft, ChevronRight, X, Star, Clock, MessageCircle } from "lucide-react";
 import storefront from "@/assets/naval-storefront.jpeg.asset.json";
 import workbench from "@/assets/naval-workbench.jpeg.asset.json";
 import team from "@/assets/naval-team.jpeg.asset.json";
@@ -61,14 +61,26 @@ function Index() {
   };
 
   return <div className="min-h-screen bg-background text-foreground">
-    <header className="absolute inset-x-0 top-0 z-30 border-b border-white/10 bg-background/70 px-5 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between py-3">
-        <a href="#inicio" aria-label="Naval Racing" className="flex items-center"><img src={logo.url} alt="Naval Racing" className="h-12 w-auto md:h-14" fetchPriority="high" /></a>
-        <nav className="hidden items-center gap-6 text-xs font-semibold uppercase tracking-wider lg:flex">
-          {["Serviços", "Sobre", "Marcas", "Galeria", "Contato"].map((item) => <a key={item} href={`#${item.toLowerCase()}`} className="text-white/80 transition hover:text-primary">{item}</a>)}
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-background/95 px-4 shadow-lg backdrop-blur-md md:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 py-2.5">
+        <a href="#inicio" aria-label="Naval Racing - início" className="flex shrink-0 items-center"><img src={logo.url} alt="Naval Racing" className="h-11 w-auto md:h-14" fetchPriority="high" /></a>
+        <nav className="hidden items-center gap-5 text-sm font-semibold lg:flex">
+          {[
+            ["Serviços", "#servicos"], ["Sobre nós", "#sobre"], ["Marcas", "#marcas"], ["Galeria", "#galeria"], ["Contato", "#contato"]
+          ].map(([item, href]) => <a key={item} href={href} className="py-3 text-white/85 transition hover:text-primary">{item}</a>)}
         </nav>
-        <a href="#orcamento" className="bg-primary px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-primary-foreground">Orçamento <ArrowUpRight className="ml-1 inline h-4 w-4" /></a>
+        <div className="flex shrink-0 items-center gap-2">
+          <a href="https://wa.me/5521964909083?text=Ol%C3%A1%2C%20Naval%20Racing!%20Vim%20pelo%20site." target="_blank" rel="noreferrer" aria-label="Abrir WhatsApp da Naval Racing" className="inline-flex min-h-11 items-center justify-center gap-2 border border-primary px-3 text-xs font-bold text-white transition hover:bg-primary/15 sm:px-4">
+            <MessageCircle className="h-5 w-5 text-primary" /><span className="hidden sm:inline">WhatsApp</span>
+          </a>
+          <a href="#orcamento" className="inline-flex min-h-11 items-center justify-center gap-1 bg-primary px-3 text-xs font-bold uppercase text-primary-foreground transition hover:brightness-110 sm:px-4">Orçamento <ArrowUpRight className="h-4 w-4" /></a>
+        </div>
       </div>
+      <nav aria-label="Atalhos do site" className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto border-t border-white/10 py-1.5 lg:hidden">
+        {[
+          ["Serviços", "#servicos"], ["Sobre nós", "#sobre"], ["Marcas", "#marcas"], ["Galeria", "#galeria"], ["Peças", "#pecas"], ["Avaliações", "#avaliacoes"], ["Contato", "#contato"]
+        ].map(([item, href]) => <a key={item} href={href} className="min-h-10 shrink-0 px-3 py-2 text-sm font-semibold text-white/85 transition hover:bg-white/10 hover:text-primary">{item}</a>)}
+      </nav>
     </header>
 
     <main>
