@@ -7,6 +7,7 @@ import team from "@/assets/naval-team.jpeg.asset.json";
 import motorcycles from "@/assets/naval-motorcycles.jpeg.asset.json";
 import entranceMat from "@/assets/naval-entrance-mat.jpeg.asset.json";
 import motorcycleDetail from "@/assets/naval-motorcycle-detail.jpeg.asset.json";
+import logo from "@/assets/naval-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -56,7 +57,7 @@ function Index() {
   return <div className="min-h-screen bg-background text-foreground">
     <header className="absolute inset-x-0 top-0 z-30 border-b border-white/10 bg-background/70 px-5 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between py-3">
-        <a href="#inicio" aria-label="Naval Racing" className="flex items-baseline gap-1.5 font-display text-lg font-bold uppercase tracking-[0.18em] text-white"><span className="text-primary">Naval</span><span>Racing</span></a>
+        <a href="#inicio" aria-label="Naval Racing" className="flex items-center"><img src={logo.url} alt="Naval Racing" className="h-9 w-auto md:h-10" fetchPriority="high" /></a>
         <nav className="hidden items-center gap-6 text-xs font-semibold uppercase tracking-wider lg:flex">
           {["Serviços", "Sobre", "Marcas", "Galeria", "Contato"].map((item) => <a key={item} href={`#${item.toLowerCase()}`} className="text-white/80 transition hover:text-primary">{item}</a>)}
         </nav>
@@ -162,7 +163,7 @@ function Index() {
       </section>
     </main>
 
-    <footer className="border-t border-border px-5 py-6 md:px-10"><div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 sm:flex-row"><span className="font-display text-sm font-bold uppercase tracking-[0.18em] text-white"><span className="text-primary">Naval</span> Racing</span><span className="text-xs text-muted-foreground">Experiência que move. Confiança que acelera. © Naval Racing.</span></div></footer>
+    <footer className="border-t border-border px-5 py-6 md:px-10"><div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 sm:flex-row"><img src={logo.url} alt="Naval Racing" loading="lazy" className="h-7 w-auto"/><span className="text-xs text-muted-foreground">Experiência que move. Confiança que acelera. © Naval Racing.</span></div></footer>
 
     {photoIndex !== null && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4" role="dialog" aria-modal="true" aria-label="Galeria de fotos" onClick={e=>{if(e.target===e.currentTarget)setPhotoIndex(null);}}>
       <div className="flex max-h-full w-full max-w-5xl flex-col items-center gap-3">
