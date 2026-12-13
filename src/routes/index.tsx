@@ -72,7 +72,7 @@ function Index() {
     </header>
 
     <main>
-      <section id="inicio" className="relative flex min-h-[76vh] items-end overflow-hidden md:min-h-[82vh]">
+      <section id="inicio" className="relative flex min-h-[88vh] items-end overflow-hidden md:min-h-[90vh]">
         <img src={motorcycles.url} alt="Motocicletas na Naval Racing" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/55 to-background/15" />
         <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
