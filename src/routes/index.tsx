@@ -57,7 +57,7 @@ function Index() {
   return <div className="min-h-screen bg-background text-foreground">
     <header className="absolute inset-x-0 top-0 z-30 border-b border-white/10 bg-background/70 px-5 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between py-3">
-        <a href="#inicio" aria-label="Naval Racing" className="flex items-center"><img src={logo.url} alt="Naval Racing" className="h-9 w-auto md:h-10" fetchPriority="high" /></a>
+        <a href="#inicio" aria-label="Naval Racing" className="flex items-center"><img src={logo.url} alt="Naval Racing" className="h-12 w-auto md:h-14" fetchPriority="high" /></a>
         <nav className="hidden items-center gap-6 text-xs font-semibold uppercase tracking-wider lg:flex">
           {["Serviços", "Sobre", "Marcas", "Galeria", "Contato"].map((item) => <a key={item} href={`#${item.toLowerCase()}`} className="text-white/80 transition hover:text-primary">{item}</a>)}
         </nav>
