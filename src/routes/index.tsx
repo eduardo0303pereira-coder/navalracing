@@ -79,9 +79,9 @@ function Index() {
         <div className="mx-auto flex max-w-7xl items-center justify-between py-5">
           <a href="#inicio" className="flex items-center" aria-label="Naval Racing - início"><img src={logo} alt="Naval Racing" className="h-10 w-auto object-contain md:h-12" /></a>
           <nav className="hidden items-center gap-7 text-xs font-semibold uppercase tracking-widest text-white/80 lg:flex">
-            <a className="transition hover:text-primary" href="#servicos">Serviços</a>
+            <a className="transition hover:text-primary" href="#servicos">Serviços</a>\n            <a className="transition hover:text-primary" href="#pecas">Peças</a>\n            <a className="transition hover:text-primary" href="#avaliacoes">Avaliações</a>
             <a className="transition hover:text-primary" href="#galeria">Galeria</a>
-            <a className="transition hover:text-primary" href="#diferenciais">Diferenciais</a>
+            <a className="transition hover:text-primary" href="#marcas">Marcas</a>
             <a className="transition hover:text-primary" href="#processo">Como funciona</a>
             <a className="transition hover:text-primary" href="#sobre">Sobre</a>
             <a className="transition hover:text-primary" href="#contato">Contato</a>
@@ -137,6 +137,24 @@ function Index() {
                 <a href="#contato" className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">Tenho interesse <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1" /></a>
               </article>
             ))}
+          </div>
+        </section>
+
+        <section id="marcas" className="border-y border-border bg-background px-6 py-20 md:px-12">
+          <div className="mx-auto max-w-7xl text-center">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-primary">Marcas atendidas</p>
+            <h2 className="font-display text-4xl font-bold uppercase md:text-5xl">Experiência com diferentes fabricantes.</h2>
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+              {["BMW Motorrad", "Triumph", "Yamaha", "MV Agusta", "Ducati", "Harley-Davidson", "Suzuki", "Moto Morini"].map((brand) => <span key={brand} className="border border-border px-5 py-3 font-display text-sm font-bold uppercase tracking-wide">{brand}</span>)}
+            </div>
+            <p className="mt-6 text-sm text-muted-foreground">Consulte nossa equipe para confirmar o atendimento para sua marca e modelo.</p>
+          </div>
+        </section>
+
+        <section id="pecas" className="mx-auto max-w-7xl px-6 py-20 md:px-12">
+          <div className="grid gap-10 md:grid-cols-2 md:items-center">
+            <div><p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-primary">Peças e acessórios</p><h2 className="font-display text-4xl font-bold uppercase md:text-5xl">Tudo para a manutenção e conservação da sua motocicleta.</h2><p className="mt-5 text-muted-foreground">Consulte disponibilidade e valores diretamente com nossa equipe.</p><a href="https://wa.me/5521964909083?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20pe%C3%A7as%20e%20acess%C3%B3rios." target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 bg-primary px-6 py-3 text-sm font-bold uppercase tracking-widest text-primary-foreground">Consultar pelo WhatsApp <ArrowUpRight className="h-4 w-4" /></a></div>
+            <div className="grid grid-cols-2 gap-3">{["Óleos e lubrificantes", "Filtros de óleo e ar", "Velas de ignição", "Peças de reposição", "Acessórios para motos", "Componentes de manutenção"].map((item) => <div key={item} className="flex min-h-24 items-center gap-3 border border-border bg-card p-4"><CheckCircle2 className="h-5 w-5 shrink-0 text-primary" /><span className="font-semibold">{item}</span></div>)}</div>
           </div>
         </section>
 
@@ -247,9 +265,10 @@ function Index() {
               <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">Conte qual é a sua moto e o serviço que procura. Nossa equipe poderá orientar os próximos passos.</p>
             </div>
             <div className="space-y-6 border-t border-border pt-8 md:border-l md:border-t-0 md:pl-10 md:pt-0">
-              <div className="flex items-center gap-4"><Phone className="h-6 w-6 shrink-0 text-primary" /><div><p className="text-xs uppercase tracking-widest text-muted-foreground">Telefone / WhatsApp</p><span className="mt-1 block font-semibold">(00) 00000-0000</span></div></div>
-              <div className="flex items-center gap-4"><MapPin className="h-6 w-6 shrink-0 text-primary" /><div><p className="text-xs uppercase tracking-widest text-muted-foreground">Localização</p><span className="mt-1 block font-semibold">Endereço da oficina</span></div></div>
-              <div className="flex items-center gap-4"><Instagram className="h-6 w-6 shrink-0 text-primary" /><div><p className="text-xs uppercase tracking-widest text-muted-foreground">Instagram</p><span className="mt-1 block font-semibold">@navalracing</span></div></div>
+              <div className="flex items-center gap-4"><Phone className="h-6 w-6 shrink-0 text-primary" /><div><p className="text-xs uppercase tracking-widest text-muted-foreground">Telefone / WhatsApp</p><span className="mt-1 block font-semibold">(21) 96490-9083</span></div></div>
+              <div className="flex items-center gap-4"><MapPin className="h-6 w-6 shrink-0 text-primary" /><div><p className="text-xs uppercase tracking-widest text-muted-foreground">Localização</p><span className="mt-1 block font-semibold">Estrada União e Indústria, 8786 – Itaipava, Petrópolis/RJ</span></div></div>
+              <div className="flex items-center gap-4"><Instagram className="h-6 w-6 shrink-0 text-primary" /><div><p className="text-xs uppercase tracking-widest text-muted-foreground">Instagram</p><span className="mt-1 block font-semibold">@navalracingbr</span></div></div>
+              <div className="flex items-start gap-4"><Clock className="h-6 w-6 shrink-0 text-primary" /><div><p className="text-xs uppercase tracking-widest text-muted-foreground">Horário de funcionamento</p><span className="mt-1 block font-semibold">Segunda a sexta: 08h às 18h</span><span className="block font-semibold">Sábado: 09h às 12h</span></div></div>
               <a href="https://www.google.com/maps/search/?api=1&query=Estrada+Uni%C3%A3o+e+Ind%C3%BAstria%2C+8786%2C+Itaipava%2C+Petr%C3%B3polis%2C+RJ" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 pt-3 text-xs font-bold uppercase tracking-widest text-primary">Ver localização no mapa <ArrowUpRight className="h-4 w-4" /></a>
             </div>
           </div>
