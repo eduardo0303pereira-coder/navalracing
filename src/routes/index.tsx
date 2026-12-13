@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Gauge, Wrench, Cpu, Flame, Phone, MapPin, Instagram, ArrowUpRight, CheckCircle2, ClipboardCheck, Settings2, Flag, Expand, X, ChevronLeft, ChevronRight } from "lucide-react";
-import hero from "@/assets/hero.jpg";
-import engine from "@/assets/engine.jpg";
 import storefront from "@/assets/naval-storefront.jpeg.asset.json";
 import workbench from "@/assets/naval-workbench.jpeg.asset.json";
 import team from "@/assets/naval-team.jpeg.asset.json";
@@ -13,10 +11,10 @@ import motorcycleDetail from "@/assets/naval-motorcycle-detail.jpeg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Naval Racing — Preparação e Performance Automotiva" },
-      { name: "description", content: "Preparação automotiva, remap, turbo, manutenção esportiva e acerto de performance. Conheça a Naval Racing." },
+      { title: "Naval Racing — Oficina Especializada em Motos" },
+      { name: "description", content: "Oficina especializada em motocicletas: manutenção, preparação, performance e peças. Conheça a Naval Racing." },
       { property: "og:title", content: "Naval Racing — Preparação e Performance Automotiva" },
-      { property: "og:description", content: "Engenharia, preparação e performance automotiva." },
+      { property: "og:description", content: "Serviços, performance e peças para motocicletas." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -25,10 +23,10 @@ export const Route = createFileRoute("/")({
 });
 
 const services = [
-  { icon: Cpu, title: "Remap e eletrônica", text: "Reprogramação de central e ajustes eletrônicos pensados para o conjunto do veículo." },
-  { icon: Flame, title: "Turbo e motor", text: "Projetos turbo, preparação interna e montagem de motores com foco em desempenho." },
-  { icon: Gauge, title: "Suspensão e freios", text: "Acertos de suspensão e sistemas de freio para entregar controle e segurança." },
-  { icon: Wrench, title: "Manutenção esportiva", text: "Revisões e cuidados específicos para veículos preparados e de alta performance." },
+  { icon: Wrench, title: "Manutenção de motos", text: "Cuidados e serviços para manter sua motocicleta em boas condições de funcionamento." },
+  { icon: Gauge, title: "Preparação e performance", text: "Projetos e ajustes para motociclistas que buscam desempenho com critério técnico." },
+  { icon: Cpu, title: "Peças e acessórios", text: "Peças e acessórios para atender às necessidades da sua motocicleta." },
+  { icon: Settings2, title: "Avaliação técnica", text: "Análise da moto e orientação sobre os serviços mais adequados para cada necessidade." },
 ];
 
 const gallery = [
@@ -41,10 +39,10 @@ const gallery = [
 ];
 
 const steps = [
-  { icon: ClipboardCheck, number: "01", title: "Diagnóstico", text: "Entendemos o veículo, seu estado atual e o objetivo do projeto." },
-  { icon: Settings2, number: "02", title: "Planejamento", text: "Definimos a melhor solução técnica para o uso e a proposta do cliente." },
-  { icon: Wrench, number: "03", title: "Execução", text: "Realizamos os serviços e ajustes de acordo com o projeto aprovado." },
-  { icon: Flag, number: "04", title: "Acerto final", text: "Conferimos o conjunto e buscamos o melhor equilíbrio entre desempenho e confiabilidade." },
+  { icon: ClipboardCheck, number: "01", title: "Diagnóstico", text: "Entendemos a motocicleta, seu estado atual e o que você precisa." },
+  { icon: Settings2, number: "02", title: "Planejamento", text: "Alinhamos os serviços às necessidades da moto e ao objetivo do cliente." },
+  { icon: Wrench, number: "03", title: "Execução", text: "Executamos os serviços e ajustes combinados." },
+  { icon: Flag, number: "04", title: "Acerto final", text: "Conferimos o serviço e verificamos os pontos envolvidos na execução." },
 ];
 
 function Index() {
@@ -93,13 +91,13 @@ function Index() {
 
       <main>
         <section id="inicio" className="relative flex min-h-[92vh] items-end overflow-hidden">
-          <img src={hero} alt="Carro esportivo na oficina Naval Racing" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={hero} alt="Motocicletas na oficina Naval Racing" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/65 to-background/15" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/25" />
           <div className="relative mx-auto w-full max-w-7xl px-6 pb-20 pt-40 md:px-12 md:pb-28">
-            <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.32em] text-primary"><span className="h-px w-10 bg-primary" /> Preparação e performance automotiva</p>
+            <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.32em] text-primary"><span className="h-px w-10 bg-primary" /> Oficina especializada em motocicletas</p>
             <h1 className="max-w-4xl font-display text-5xl font-bold uppercase leading-[0.95] md:text-7xl lg:text-8xl">Mais potência.<br /><span className="text-primary">Zero improviso.</span></h1>
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">Cada carro tem um objetivo. Cada projeto merece um plano técnico, execução cuidadosa e acerto pensado para entregar performance de verdade.</p>
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">Cada moto tem sua história e sua necessidade. Aqui, manutenção, preparação e performance recebem atenção técnica em cada etapa.</p>
             <div className="mt-9 flex flex-wrap gap-4">
               <a href="#contato" className="rounded-sm bg-primary px-7 py-4 font-display text-sm font-bold uppercase tracking-widest text-primary-foreground transition hover:bg-primary/90">Agende sua avaliação <ArrowUpRight className="ml-2 inline h-4 w-4" /></a>
               <a href="#servicos" className="rounded-sm border border-white/30 px-7 py-4 font-display text-sm font-bold uppercase tracking-widest text-white transition hover:border-primary hover:text-primary">Conheça os serviços</a>
@@ -110,8 +108,8 @@ function Index() {
         <section id="diferenciais" className="border-y border-border bg-card">
           <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4 md:px-12">
             {[
-              ["Diagnóstico técnico", "O projeto começa entendendo o carro."],
-              ["Planejamento", "Soluções alinhadas ao objetivo do veículo."],
+              ["Diagnóstico técnico", "Entendemos a moto e a necessidade do cliente."],
+              ["Planejamento", "Serviços adequados ao uso e ao objetivo da moto."],
               ["Execução cuidadosa", "Atenção aos detalhes em cada etapa."],
               ["Acerto de performance", "Foco no equilíbrio do conjunto."],
             ].map(([title, text]) => (
@@ -193,14 +191,14 @@ function Index() {
 
         <section id="sobre" className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 md:grid-cols-2 md:px-12">
           <div className="relative">
-            <img src={engine} alt="Preparação de motor na Naval Racing" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            <img src={team.url} alt="Equipe Naval Racing na entrada da oficina" loading="lazy" className="aspect-[4/3] w-full object-cover" />
             <div className="absolute -bottom-4 -right-4 hidden h-24 w-24 border-b-2 border-r-2 border-primary md:block" />
           </div>
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-primary">Sobre a Naval Racing</p>
-            <h2 className="font-display text-4xl font-bold uppercase md:text-6xl">Paixão por carros. Compromisso com técnica.</h2>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">Acreditamos que performance não combina com improviso. Por isso, cada projeto começa com diagnóstico, passa por planejamento e recebe atenção em cada etapa da execução.</p>
-            <p className="mt-4 leading-relaxed text-muted-foreground">Nosso foco é entender o que você espera do seu carro e trabalhar em uma solução coerente com esse objetivo.</p>
+            <h2 className="font-display text-4xl font-bold uppercase md:text-6xl">Paixão por motos. Compromisso com técnica.</h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">A Naval Racing é uma oficina especializada em motocicletas, com atuação em manutenção, preparação, performance e peças. Nosso trabalho começa entendendo a necessidade de cada cliente e de sua moto.</p>
+            <p className="mt-4 leading-relaxed text-muted-foreground">Nosso compromisso é oferecer um atendimento cuidadoso e orientar cada cliente sobre as soluções adequadas para sua motocicleta.</p>
             <a href="#contato" className="mt-8 inline-flex items-center gap-2 border-b border-primary pb-2 text-sm font-bold uppercase tracking-widest text-primary">Converse com a equipe <ArrowUpRight className="h-4 w-4" /></a>
           </div>
         </section>
@@ -216,8 +214,8 @@ function Index() {
           <div className="grid gap-12 md:grid-cols-[1fr_0.8fr]">
             <div>
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-primary">Entre em contato</p>
-              <h2 className="font-display text-4xl font-bold uppercase md:text-6xl">Vamos conversar sobre seu carro?</h2>
-              <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">Conte um pouco sobre seu veículo e o que você deseja fazer. Nossa equipe poderá orientar os próximos passos para avaliar seu projeto.</p>
+              <h2 className="font-display text-4xl font-bold uppercase md:text-6xl">Vamos conversar sobre sua moto?</h2>
+              <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">Conte qual é a sua moto e o serviço que procura. Nossa equipe poderá orientar os próximos passos.</p>
             </div>
             <div className="space-y-6 border-t border-border pt-8 md:border-l md:border-t-0 md:pl-10 md:pt-0">
               <div className="flex items-center gap-4"><Phone className="h-6 w-6 shrink-0 text-primary" /><div><p className="text-xs uppercase tracking-widest text-muted-foreground">Telefone / WhatsApp</p><span className="mt-1 block font-semibold">(00) 00000-0000</span></div></div>
