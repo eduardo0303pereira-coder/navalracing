@@ -1,7 +1,14 @@
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Gauge, Wrench, Cpu, Flame, Phone, MapPin, Instagram, ArrowUpRight, CheckCircle2, ClipboardCheck, Settings2, Flag } from "lucide-react";
+import { Gauge, Wrench, Cpu, Flame, Phone, MapPin, Instagram, ArrowUpRight, CheckCircle2, ClipboardCheck, Settings2, Flag, Expand, X, ChevronLeft, ChevronRight } from "lucide-react";
 import hero from "@/assets/hero.jpg";
 import engine from "@/assets/engine.jpg";
+import storefront from "@/assets/naval-storefront.jpeg.asset.json";
+import workbench from "@/assets/naval-workbench.jpeg.asset.json";
+import team from "@/assets/naval-team.jpeg.asset.json";
+import motorcycles from "@/assets/naval-motorcycles.jpeg.asset.json";
+import entranceMat from "@/assets/naval-entrance-mat.jpeg.asset.json";
+import motorcycleDetail from "@/assets/naval-motorcycle-detail.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,6 +31,15 @@ const services = [
   { icon: Wrench, title: "Manutenção esportiva", text: "Revisões e cuidados específicos para veículos preparados e de alta performance." },
 ];
 
+const gallery = [
+  { src: storefront.url, title: "Nossa fachada", alt: "Fachada da oficina Naval Racing" },
+  { src: workbench.url, title: "Estrutura e ferramentas", alt: "Bancada e ferramentas da oficina Naval Racing" },
+  { src: team.url, title: "Quem faz a Naval", alt: "Equipe Naval Racing na entrada da oficina" },
+  { src: motorcycles.url, title: "Performance de verdade", alt: "Motocicletas esportivas dentro da oficina Naval Racing" },
+  { src: entranceMat.url, title: "Nossa identidade", alt: "Tapete com a marca Naval Racing na entrada da oficina" },
+  { src: motorcycleDetail.url, title: "Cuidado em cada detalhe", alt: "Detalhe de motocicleta com a marca Naval Racing" },
+];
+
 const steps = [
   { icon: ClipboardCheck, number: "01", title: "Diagnóstico", text: "Entendemos o veículo, seu estado atual e o objetivo do projeto." },
   { icon: Settings2, number: "02", title: "Planejamento", text: "Definimos a melhor solução técnica para o uso e a proposta do cliente." },
@@ -32,6 +48,32 @@ const steps = [
 ];
 
 function Index() {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const selectedPhoto = selectedIndex === null ? null : gallery[selectedIndex] ?? null;
+
+  useEffect(() => {
+    if (selectedIndex === null) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedIndex(null);
+      if (event.key === "ArrowLeft") {
+        setSelectedIndex((current) => current === null ? null : (current - 1 + gallery.length) % gallery.length);
+      }
+      if (event.key === "ArrowRight") {
+        setSelectedIndex((current) => current === null ? null : (current + 1) % gallery.length);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedIndex]);
+
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
       <header className="absolute inset-x-0 top-0 z-20 border-b border-white/10 bg-background/35 px-6 backdrop-blur-md md:px-12">
@@ -39,6 +81,7 @@ function Index() {
           <a href="#inicio" className="font-display text-xl font-bold uppercase tracking-widest">Naval<span className="text-primary">Racing</span></a>
           <nav className="hidden items-center gap-7 text-xs font-semibold uppercase tracking-widest text-white/80 lg:flex">
             <a className="transition hover:text-primary" href="#servicos">Serviços</a>
+            <a className="transition hover:text-primary" href="#galeria">Galeria</a>
             <a className="transition hover:text-primary" href="#diferenciais">Diferenciais</a>
             <a className="transition hover:text-primary" href="#processo">Como funciona</a>
             <a className="transition hover:text-primary" href="#sobre">Sobre</a>
@@ -95,6 +138,37 @@ function Index() {
                 <a href="#contato" className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary">Tenho interesse <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1" /></a>
               </article>
             ))}
+          </div>
+        </section>
+
+        <section id="galeria" className="border-y border-border bg-card px-6 py-24 md:px-12">
+          <div className="mx-auto max-w-7xl">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div className="max-w-2xl">
+                <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-primary">Galeria</p>
+                <h2 className="font-display text-4xl font-bold uppercase md:text-6xl">Por dentro da Naval Racing.</h2>
+                <p className="mt-5 text-muted-foreground">Estrutura, equipe e paixão por performance. Conheça um pouco do nosso dia a dia.</p>
+              </div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Toque em uma foto para ampliar</p>
+            </div>
+            <div className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+              {gallery.map((photo, index) => (
+                <button
+                  key={photo.title}
+                  type="button"
+                  onClick={() => setSelectedIndex(index)}
+                  className="group relative aspect-[3/4] overflow-hidden bg-background text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+                  aria-label={`Ampliar foto: ${photo.title}`}
+                >
+                  <img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/5 to-transparent" />
+                  <span className="absolute right-3 top-3 rounded-sm bg-background/70 p-2 text-foreground backdrop-blur-sm transition group-hover:bg-primary group-hover:text-primary-foreground">
+                    <Expand className="h-4 w-4" />
+                  </span>
+                  <span className="absolute inset-x-0 bottom-0 p-4 font-display text-sm font-bold uppercase tracking-wide text-foreground md:p-5 md:text-lg">{photo.title}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -161,6 +235,37 @@ function Index() {
           <span>© Naval Racing. Todos os direitos reservados.</span>
         </div>
       </footer>
+
+      {selectedPhoto && selectedIndex !== null && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 p-4 backdrop-blur-md md:p-8"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Foto ampliada: ${selectedPhoto.title}`}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setSelectedIndex(null);
+          }}
+        >
+          <div className="flex max-h-full w-full max-w-5xl flex-col">
+            <div className="mb-3 flex items-center justify-between gap-4">
+              <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{String(selectedIndex + 1).padStart(2, "0")} / {String(gallery.length).padStart(2, "0")}</span>
+              <button autoFocus type="button" onClick={() => setSelectedIndex(null)} className="rounded-sm border border-border bg-card p-2 text-foreground transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Fechar foto ampliada">
+                <X className="h-6 w-6" />
+              </button>
+            </div>
+            <img src={selectedPhoto.src} alt={selectedPhoto.alt} className="min-h-0 w-full flex-1 object-contain" />
+            <div className="mt-4 flex items-center justify-between gap-4">
+              <button type="button" onClick={() => setSelectedIndex((selectedIndex - 1 + gallery.length) % gallery.length)} className="rounded-sm border border-border p-3 text-foreground transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Foto anterior">
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <p className="text-center font-display text-lg font-bold uppercase tracking-wide md:text-2xl">{selectedPhoto.title}</p>
+              <button type="button" onClick={() => setSelectedIndex((selectedIndex + 1) % gallery.length)} className="rounded-sm border border-border p-3 text-foreground transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Próxima foto">
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
