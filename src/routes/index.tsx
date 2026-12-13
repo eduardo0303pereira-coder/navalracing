@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Wrench, Cpu, Gauge, ShieldCheck, MapPin, Phone, Instagram, ArrowUpRight, ChevronLeft, ChevronRight, X, Star, Clock, MessageCircle } from "lucide-react";
+import { Wrench, Cpu, Gauge, ShieldCheck, MapPin, Phone, Instagram, ArrowUpRight, ChevronLeft, ChevronRight, X, Star, Clock } from "lucide-react";
 import storefront from "@/assets/naval-storefront.jpeg.asset.json";
 import workbench from "@/assets/naval-workbench.jpeg.asset.json";
 import team from "@/assets/naval-team.jpeg.asset.json";
@@ -80,9 +80,8 @@ function Index() {
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-primary">Oficina especializada em motocicletas</p>
           <h1 className="max-w-3xl font-display text-4xl font-bold uppercase leading-[1.02] sm:text-6xl md:text-7xl">Experiência que move.<br/><span className="text-primary">Confiança que acelera.</span></h1>
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/80 md:text-base">Mais de 25 anos de experiência em revisão, manutenção e diagnóstico de motocicletas.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href="#servicos" className="bg-primary px-5 py-3 text-xs font-bold uppercase tracking-wider text-primary-foreground">Conheça os serviços</a>
-            <a href="#orcamento" className="border border-white/50 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white">Solicite orçamento</a>
+          <div className="mt-7">
+            <a href="#servicos" className="inline-flex items-center gap-2 border border-white/50 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:border-primary hover:text-primary">Ver serviços <ArrowUpRight className="h-4 w-4"/></a>
           </div>
         </div>
       </section>
@@ -169,17 +168,6 @@ function Index() {
     </main>
 
     <footer className="border-t border-border px-5 py-6 md:px-10"><div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 sm:flex-row"><img src={logo.url} alt="Naval Racing" loading="lazy" className="h-7 w-auto"/><span className="text-xs text-muted-foreground">Experiência que move. Confiança que acelera. © Naval Racing.</span></div></footer>
-
-    <a
-      href="https://wa.me/5521964909083?text=Ol%C3%A1%2C%20acessei%20o%20site%20da%20Naval%20Racing%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Fale com a Naval Racing pelo WhatsApp"
-      className="fixed bottom-5 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow-xl transition hover:brightness-110 md:bottom-7 md:right-7"
-    >
-      <MessageCircle className="h-5 w-5" />
-      <span>Fale pelo WhatsApp</span>
-    </a>
 
     {photoIndex !== null && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4" role="dialog" aria-modal="true" aria-label="Galeria de fotos" onClick={e=>{if(e.target===e.currentTarget)setPhotoIndex(null);}}>
       <div className="flex max-h-full w-full max-w-5xl flex-col items-center gap-3">
