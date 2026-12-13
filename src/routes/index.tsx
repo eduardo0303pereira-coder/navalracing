@@ -48,12 +48,18 @@ const whatsapp = "5521964909083";
 function Index() {
   const [photoIndex, setPhotoIndex] = useState<number | null>(null);
   const [form, setForm] = useState({ name: "", bike: "", year: "", service: "", details: "" });
+  const [feedback, setFeedback] = useState({ name: "", rating: "5", comment: "" });
 
   const sendWhatsApp = (message: string) => window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   const submitQuote = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     sendWhatsApp(`Olá, Naval Racing! Gostaria de solicitar um orçamento.\\nNome: ${form.name}\\nMoto: ${form.bike}\\nAno: ${form.year}\\nServiço: ${form.service}\\nDetalhes: ${form.details}`);
   };
+  const submitFeedback = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    sendWhatsApp(`Olá! Meu feedback sobre a Naval Racing:\\nNome: ${feedback.name}\\nNota: ${feedback.rating}/5\\nComentário: ${feedback.comment}`);
+  };
+
   return <div className="min-h-screen bg-background text-foreground">
     <header className="absolute inset-x-0 top-0 z-30 border-b border-white/10 bg-background/70 px-5 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between py-3">
@@ -81,15 +87,15 @@ function Index() {
         </div>
       </section>
 
-      <section id="servicos" className="mx-auto max-w-7xl px-5 py-10 md:px-10 md:py-12">
-        <div className="mb-5 flex items-center justify-between gap-3">
-          <h2 className="font-display text-3xl font-bold uppercase md:text-4xl">Serviços</h2>
-          <a href="#orcamento" className="text-xs font-bold uppercase tracking-wider text-primary">Orçamento <ArrowUpRight className="inline h-4 w-4" /></a>
+      <section id="servicos" className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-16">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div><p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-primary">O que fazemos</p><h2 className="font-display text-3xl font-bold uppercase md:text-5xl">Nossos serviços</h2></div>
+          <a href="#orcamento" className="text-xs font-bold uppercase tracking-wider text-primary">Pedir orçamento <ArrowUpRight className="inline h-4 w-4" /></a>
         </div>
-        <div className="grid gap-x-8 sm:grid-cols-2">
-          {services.map(([title], index) => <div key={title} className="flex items-center gap-3 border-b border-border py-4"><span className="text-xs font-bold text-primary">0{index+1}</span><span className="text-sm font-semibold uppercase">{title}</span></div>)}
-          <div className="flex items-center gap-3 border-b border-border py-4"><span className="text-xs font-bold text-primary">05</span><span className="text-sm font-semibold uppercase">Serviços mecânicos gerais</span></div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {services.map(([title, desc, Icon]) => <article key={title} className="border border-border bg-card p-5 transition hover:border-primary/60"><Icon className="h-7 w-7 text-primary"/><h3 className="mt-5 font-display text-lg font-bold uppercase">{title}</h3><p className="mt-1 text-sm text-muted-foreground">{desc}</p></article>)}
         </div>
+        <p className="mt-4 text-xs text-muted-foreground">Também realizamos serviços mecânicos gerais e avaliação de componentes.</p>
       </section>
 
       <section id="sobre" className="bg-card">
@@ -106,17 +112,16 @@ function Index() {
         </div>
       </section>
 
-      <section id="marcas" className="border-y border-border bg-card px-5 py-8 md:px-10">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-primary">Atendemos</span>
-          <p className="text-sm font-semibold uppercase leading-relaxed">{brands.join("  •  ")}</p>
-        </div>
+      <section id="marcas" className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-16">
+        <div className="text-center"><p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-primary">Marcas atendidas</p><h2 className="font-display text-3xl font-bold uppercase md:text-5xl">Experiência multimarcas</h2></div>
+        <div className="mt-8 flex flex-wrap justify-center gap-2">{brands.map((brand) => <span key={brand} className="border border-border bg-card px-4 py-3 text-xs font-bold uppercase tracking-wide sm:text-sm">{brand}</span>)}</div>
+        <p className="mt-4 text-center text-xs text-muted-foreground">Consulte a disponibilidade para sua marca e modelo.</p>
       </section>
 
-      <section id="pecas" className="mx-auto max-w-7xl px-5 py-8 md:px-10">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-5">
-          <div><h2 className="font-display text-2xl font-bold uppercase">Peças e acessórios</h2><p className="mt-1 text-sm text-muted-foreground">Óleos, filtros, velas, reposição e acessórios.</p></div>
-          <a href="https://wa.me/5521964909083?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20pe%C3%A7as%20e%20acess%C3%B3rios." target="_blank" rel="noreferrer" className="text-xs font-bold uppercase tracking-wider text-primary">Consultar <ArrowUpRight className="inline h-4 w-4"/></a>
+      <section id="pecas" className="border-y border-border bg-card">
+        <div className="mx-auto grid max-w-7xl gap-6 px-5 py-12 md:grid-cols-[1fr_1.3fr] md:items-center md:px-10">
+          <div><p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-primary">Peças e acessórios</p><h2 className="font-display text-3xl font-bold uppercase md:text-4xl">Manutenção em dia, com as peças certas.</h2><a href="https://wa.me/5521964909083?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20pe%C3%A7as%20e%20acess%C3%B3rios." target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">Consultar disponibilidade <ArrowUpRight className="h-4 w-4"/></a></div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{["Óleos e lubrificantes", "Filtros", "Velas", "Peças de reposição", "Acessórios", "Componentes"].map((item) => <div key={item} className="border border-border px-3 py-4 text-sm font-semibold">{item}</div>)}</div>
         </div>
       </section>
 
@@ -125,10 +130,15 @@ function Index() {
         <div className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3">{photos.map((photo, i) => <button key={photo.title} onClick={() => setPhotoIndex(i)} className="group relative aspect-[4/3] overflow-hidden bg-card text-left"><img src={photo.src} alt={photo.alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105"/><span className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"/><span className="absolute bottom-3 left-3 text-xs font-bold uppercase tracking-wider text-white">{photo.title}</span></button>)}</div>
       </section>
 
-      <section id="avaliacoes" className="bg-card px-5 py-8 md:px-10">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-2xl font-bold uppercase">Avaliações</h2>
-          <a href="https://www.google.com/maps/search/?api=1&query=Naval+Racing+Itaipava+Petr%C3%B3polis" target="_blank" rel="noreferrer" className="text-xs font-bold uppercase tracking-wider text-primary">Ver no Google <ArrowUpRight className="inline h-4 w-4"/></a>
+      <section id="avaliacoes" className="bg-card">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 md:grid-cols-2 md:px-10">
+          <div><p className="mb-2 text-xs font-bold uppercase tracking-[0.25em] text-primary">Avaliações</p><h2 className="font-display text-3xl font-bold uppercase md:text-4xl">A confiança dos nossos clientes importa.</h2><p className="mt-3 text-sm text-muted-foreground">Confira as avaliações no Google e conte como foi sua experiência.</p><a href="https://www.google.com/maps/search/?api=1&query=Naval+Racing+Itaipava+Petr%C3%B3polis" target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">Ver avaliações no Google <ArrowUpRight className="h-4 w-4"/></a></div>
+          <form onSubmit={submitFeedback} className="grid gap-3 sm:grid-cols-2">
+            <input required aria-label="Nome" placeholder="Seu nome" value={feedback.name} onChange={e=>setFeedback({...feedback,name:e.target.value})} className="border border-border bg-background px-3 py-3 text-sm"/>
+            <select aria-label="Nota" value={feedback.rating} onChange={e=>setFeedback({...feedback,rating:e.target.value})} className="border border-border bg-background px-3 py-3 text-sm">{[5,4,3,2,1].map(n=><option key={n} value={n}>{n} estrela{n>1?"s":""}</option>)}</select>
+            <textarea required aria-label="Comentário" placeholder="Seu comentário" rows={2} value={feedback.comment} onChange={e=>setFeedback({...feedback,comment:e.target.value})} className="border border-border bg-background px-3 py-3 text-sm sm:col-span-2"/>
+            <button className="bg-primary px-4 py-3 text-xs font-bold uppercase tracking-wider text-primary-foreground sm:col-span-2">Enviar feedback pelo WhatsApp</button>
+          </form>
         </div>
       </section>
 
