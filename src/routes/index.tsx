@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Gauge, Wrench, Cpu, Flame, Phone, MapPin, Instagram, ArrowUpRight, CheckCircle2, ClipboardCheck, Settings2, Flag, Expand, X, ChevronLeft, ChevronRight } from "lucide-react";
+import logo from "@/assets/naval-logo.webp";
 import storefront from "@/assets/naval-storefront.jpeg.asset.json";
 import workbench from "@/assets/naval-workbench.jpeg.asset.json";
 import team from "@/assets/naval-team.jpeg.asset.json";
@@ -76,7 +77,7 @@ function Index() {
     <div className="min-h-screen bg-background font-sans text-foreground">
       <header className="absolute inset-x-0 top-0 z-20 border-b border-white/10 bg-background/35 px-6 backdrop-blur-md md:px-12">
         <div className="mx-auto flex max-w-7xl items-center justify-between py-5">
-          <a href="#inicio" className="font-display text-xl font-bold uppercase tracking-widest">Naval<span className="text-primary">Racing</span></a>
+          <a href="#inicio" className="flex items-center" aria-label="Naval Racing - início"><img src={logo} alt="Naval Racing" className="h-10 w-auto object-contain md:h-12" /></a>
           <nav className="hidden items-center gap-7 text-xs font-semibold uppercase tracking-widest text-white/80 lg:flex">
             <a className="transition hover:text-primary" href="#servicos">Serviços</a>
             <a className="transition hover:text-primary" href="#galeria">Galeria</a>
@@ -229,7 +230,7 @@ function Index() {
 
       <footer className="border-t border-border px-6 py-8 md:px-12">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-sm text-muted-foreground sm:flex-row">
-          <span className="font-display font-bold uppercase tracking-widest text-foreground">Naval<span className="text-primary">Racing</span></span>
+          <img src={logo} alt="Naval Racing" className="h-10 w-auto object-contain" />
           <span>© Naval Racing. Todos os direitos reservados.</span>
         </div>
       </footer>
