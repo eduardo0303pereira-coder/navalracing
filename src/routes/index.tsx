@@ -11,8 +11,17 @@ import logo from "@/assets/naval-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "Naval Racing | Oficina especializada em motocicletas" },
-    { name: "description", content: "Há mais de 25 anos cuidando de motocicletas. Revisão, manutenção e diagnóstico em Itaipava, Petrópolis." },
+    { title: "NAVAL RACING" },
+    { name: "description", content: "NAVAL RACING — Experiência que move. Confiança que acelera." },
+    { property: "og:title", content: "NAVAL RACING" },
+    { property: "og:description", content: "Experiência que move. Confiança que acelera." },
+    { property: "og:type", content: "website" },
+    { property: "og:image", content: "/__l5e/assets-v1/b4112fa0-fa7d-48ca-8f43-cbd1c06e46bd/naval-logo.png" },
+    { property: "og:image:alt", content: "Logo oficial Naval Racing" },
+    { name: "twitter:card", content: "summary" },
+    { name: "twitter:title", content: "NAVAL RACING" },
+    { name: "twitter:description", content: "Experiência que move. Confiança que acelera." },
+    { name: "twitter:image", content: "/__l5e/assets-v1/b4112fa0-fa7d-48ca-8f43-cbd1c06e46bd/naval-logo.png" },
   ] }),
   component: Index,
 });
