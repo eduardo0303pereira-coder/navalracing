@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+# AGENTS.md
+
+- Landing page lives in src/routes/index.tsx; colors/fonts are tokens in src/styles.css (dark theme, Oswald display). Why: single source of design.
