@@ -36,7 +36,7 @@ function Index() {
         <img src={hero} alt="Carro esportivo na oficina Naval Racing" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-linear-to-t from-background via-background/60 to-transparent" />
         <div className="relative px-6 pb-20 md:px-12">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-primary">Oficina de preparação</p>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-primary">Oficina de preparação • TESTE DE SINCRONIZAÇÃO</p>
           <h1 className="max-w-3xl font-display text-5xl font-bold uppercase leading-none md:text-8xl">Mais potência. Zero improviso.</h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">Preparação automotiva com engenharia, dinamômetro e paixão por velocidade.</p>
           <a href="#contato" className="mt-8 inline-block rounded-sm bg-primary px-8 py-4 font-display text-lg uppercase tracking-wider text-primary-foreground hover:bg-primary/90">Agende sua avaliação</a>
